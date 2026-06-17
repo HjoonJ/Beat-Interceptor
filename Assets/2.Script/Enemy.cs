@@ -18,4 +18,27 @@ public class Enemy : MonoBehaviour
         transform.position += Vector3.back * speed * Time.deltaTime;
 
     }
+
+
+    public void TakeDamage(int damage)
+    {
+        for(int i=0; i < BreakArea.Instance.enemyList.Count; i++)
+        {
+            //이 안에 현재 객체가 있어야 때릴 수 있음
+            if (BreakArea.Instance.enemyList[i] == this)
+            {
+                hp -= damage;
+                if (hp <= 0)
+                {
+                    GameManager.Instance.AddScore();
+                    Destroy(gameObject);
+                }
+                return;
+            }
+            
+        }
+        
+        
+
+    }
 }
