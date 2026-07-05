@@ -4,6 +4,7 @@ public class Enemy : MonoBehaviour
 {
     public float speed;
     public int hp;
+    public string color;
 
     void Start()
     {

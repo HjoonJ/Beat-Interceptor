@@ -10,7 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5357668584479478052}
   - component: {fileID: 4249055016780578831}
-  m_Layer: 0
+  - component: {fileID: 2210209170106500357}
+  m_Layer: 7
   m_Name: Enemy3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47,6 +48,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   speed: 3
   hp: 1
+  color: green
+--- !u!65 &2210209170106500357
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 761216716852706430}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 0.92053056, z: 2.684477}
+  m_Center: {x: 0, y: 0.26798558, z: 1.2362081}
 --- !u!1 &839401269821510087
 GameObject:
   m_ObjectHideFlags: 0
@@ -74,7 +97,7 @@ Transform:
   m_GameObject: {fileID: 839401269821510087}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0.999998, z: -0, w: -0.0020133448}
-  m_LocalPosition: {x: -0.5849305, y: 1.78, z: 4.2546725}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []

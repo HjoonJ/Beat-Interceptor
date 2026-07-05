@@ -5,6 +5,7 @@ public class Bullet : MonoBehaviour
     public Vector3 direction;
     public float speed;
     public int damage;
+    public string color;
     void Start()
     {
         
@@ -29,24 +30,43 @@ public class Bullet : MonoBehaviour
         //Vector2 reflectDir = Vector2.Reflect(direction, hits[0].normal); 반사각도
         if (hits.Length <= 0)
             return;
-        hits[0].collider.gameObject.GetComponent<Enemy>().TakeDamage(damage);
+        
+        
+        Enemy enemy = hits[0].collider.gameObject.GetComponent<Enemy>();
+
+        Debug.Log("충돌");
         Destroy(gameObject);
 
+        if (color != enemy.color)
+            return;
+        
+        
+        enemy.TakeDamage(damage);
+        
+
     }
 
-    private void OnTriggerEnter(Collider other)
-    {
-        if (other.gameObject.layer == LayerMask.NameToLayer("Enemy"))
-        {
-            other.gameObject.GetComponent<Enemy>().TakeDamage(damage);
+    //private void OnTriggerEnter(Collider other)
+    //{
 
-            Destroy(gameObject);
-        }
-    }
+    //    if (other.gameObject.layer == LayerMask.NameToLayer("Enemy"))
+    //    {
+    //        other.gameObject.GetComponent<Enemy>().TakeDamage(damage);
+
+    //        Destroy(gameObject);
+    //    }
+    //}
 
     public void Fire(Vector3 dir)
     {
         direction = dir;
 
     }
+
+    public void SetColor(Color c, string colorCode)
+    {
+        GetComponent<MeshRenderer>().materials[0].color = c;
+        color = colorCode;
+    }
+
 }

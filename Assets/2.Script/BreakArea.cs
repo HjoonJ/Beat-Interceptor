@@ -25,10 +25,12 @@ public class BreakArea : MonoBehaviour
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Enemy"))
         {
+            Debug.Log("브레이크에리어 충돌1");
             Enemy enemy = other.gameObject.GetComponent<Enemy>();
             if (enemyList.Contains(enemy))
                 return;
 
+            Debug.Log("브레이크에리어 충돌2");
             enemyList.Add(enemy);
         }
     }

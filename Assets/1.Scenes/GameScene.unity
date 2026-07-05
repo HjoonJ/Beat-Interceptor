@@ -131,6 +131,7 @@ GameObject:
   - component: {fileID: 47225451}
   - component: {fileID: 47225450}
   - component: {fileID: 47225449}
+  - component: {fileID: 47225453}
   m_Layer: 0
   m_Name: BreakArea
   m_TagString: Untagged
@@ -231,6 +232,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &47225453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 47225448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fb254a4fd73e910469c2633e11eb5968, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BreakArea
+  enemyList: []
 --- !u!1 &243735565
 GameObject:
   m_ObjectHideFlags: 0
@@ -607,8 +621,9 @@ GameObject:
   - component: {fileID: 599853299}
   - component: {fileID: 599853301}
   - component: {fileID: 599853300}
+  - component: {fileID: 599853302}
   m_Layer: 5
-  m_Name: Image
+  m_Name: AimUI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -671,6 +686,19 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 599853298}
   m_CullTransparentMesh: 1
+--- !u!114 &599853302
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 599853298}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdfb2e549641b7d46833ef37a8109b2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AimUI
+  aimImage: {fileID: 0}
 --- !u!1 &961080529
 GameObject:
   m_ObjectHideFlags: 0
@@ -3309,6 +3337,9 @@ MonoBehaviour:
   bulletPrefab: {fileID: 4387318592741523473, guid: 983583a8f1099a94b94b81b8072792b5, type: 3}
   firePoint: {fileID: 385263809}
   rotationSensitive: 0.1
+  bullet: {fileID: 0}
+  bulletColor: {r: 0, g: 0, b: 0, a: 0}
+  colorCode: 
 --- !u!4 &6983258930917486752
 Transform:
   m_ObjectHideFlags: 0

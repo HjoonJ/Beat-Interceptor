@@ -11,14 +11,33 @@ public class Player : MonoBehaviour
     float rotationX = 0;
     Camera mainCamera;
     public float rotationSensitive = 0.1f;
-    
-    public string enemyColor;
-    
 
+    public Bullet bullet;
+
+    public Color bulletColor;
+    public string colorCode;
+
+    //public string enemyColor;
+
+    // 꺽쇠 안에는 데이터 타입만
+    public Action<Color, string> changedColorListener;
+
+    public static Player Instance { get; private set; }
+
+    void Awake()
+    {
+        Instance = this;
+    }
 
     void Start()
     {
         mainCamera = Camera.main;
+
+
+        bulletColor = Color.red;
+        colorCode = "red";
+        //에임 색상 변경
+        changedColorListener?.Invoke(Color.red, "red");
     }
 
     private void Update()
@@ -48,20 +67,28 @@ public class Player : MonoBehaviour
 
         if (Keyboard.current.rKey.wasPressedThisFrame)
         {
-
+            //총알 색상 변경
+            Debug.Log("색상변경");
+            bulletColor = Color.red;
+            colorCode = "red";
+            //에임 색상 변경
+            changedColorListener?.Invoke(Color.red, "red");
         }
         else if (Keyboard.current.bKey.wasPressedThisFrame)
         {
-
+            Debug.Log("색상변경");
+            bulletColor = Color.blue;
+            colorCode = "blue";
+            changedColorListener?.Invoke(Color.blue, "blue");
         }
         else if (Keyboard.current.gKey.wasPressedThisFrame)
         {
-
+            Debug.Log("색상변경");
+            bulletColor = Color.green;
+            colorCode = "green";
+            changedColorListener?.Invoke(Color.green, "green");
         }
-        else if (Keyboard.current.yKey.wasPressedThisFrame)
-        {
-
-        }
+        
 
     }
 
@@ -72,9 +99,10 @@ public class Player : MonoBehaviour
 
     public void Shoot()
     {
-        Bullet bullet = Instantiate(bulletPrefab);
+        Bullet b = Instantiate(bulletPrefab);
+        bullet = b;
         bullet.transform.position = firePoint.position;
-
+        bullet.SetColor(bulletColor, colorCode);
         bullet.Fire(mainCamera.transform.forward);
         //bullet 한테 Vector3.forward를 전달!
     } 
