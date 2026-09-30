@@ -34,12 +34,14 @@ public class Bullet : MonoBehaviour
         
         Enemy enemy = hits[0].collider.gameObject.GetComponent<Enemy>();
 
-        Debug.Log("충돌");
-        Destroy(gameObject);
+        Debug.Log("충돌1");
+        //Destroy(gameObject);
+        gameObject.SetActive(false);
 
         if (color != enemy.color)
             return;
-        
+
+        Debug.Log("충돌2");
         
         enemy.TakeDamage(damage);
         

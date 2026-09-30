@@ -23,6 +23,7 @@ public class BreakArea : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        Debug.Log("브레이크에리어 충돌0");
         if (other.gameObject.layer == LayerMask.NameToLayer("Enemy"))
         {
             Debug.Log("브레이크에리어 충돌1");

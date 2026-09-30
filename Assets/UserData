@@ -1,0 +1,18 @@
+{
+    "nickName": "닉네임",
+    "gold": 100,
+    "attackPowerUpgradeCount": 0,
+    "attackSpeedUpgradeCount": 0,
+    "userStages": [],
+    "items": [],
+    "abilities": [
+        {
+            "name": "AttackPower",
+            "count": 0
+        },
+        {
+            "name": "AttackSpeed",
+            "count": 0
+        }
+    ]
+}
